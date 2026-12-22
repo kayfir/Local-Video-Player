@@ -1,5 +1,5 @@
 /* player.css */
-/* version 0.7 */
+/* version 0.85 */
 
 @import url('../css/fonts/poppins.woff2');
 *{
@@ -15,15 +15,7 @@ body, .video-controls, .video-timer, .options{
 	display: flex;
 	align-items: center;
 	justify-content: center;
-}
-.play-pause span {
-	font-size: 35px;
-}
-.volume span {
-	font-size: 35px;
-}
-button.fullscreen span {
-	font-size: 30px;
+	overflow: hidden;
 }
 .container{
 	max-width: 900px;
@@ -145,19 +137,43 @@ button.fullscreen span {
 	max-width: 80%;
 	left: 5px;
 }
-.options button{
-	width: 40px;
-	height: 40px;
-	border: none;
-	cursor: pointer;
-	color: #FFF;
-	font-size: 19px;
-	background: none;
+.options button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+
+    border: none;
+    cursor: pointer;
+    color: #FFF;
+    font-size: 19px;
+    background: none;
 }
-.options button :where(i, span){
-	width: 100%;
-	height: 100%;
-	line-height: 40px;
+/* SVG interface icons */
+.options button .ui-icon {
+    display: block;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+/* Play and volume icons */
+.options button.play-pause .ui-icon,
+.options button.volume .ui-icon {
+    width: 35px;
+    height: 35px;
+}
+
+/* Fullscreen icon */
+.options button.fullscreen .ui-icon {
+    width: 30px;
+    height: 30px;
 }
 .options input{
 	height: 4px;
@@ -229,4 +245,17 @@ button.fullscreen span {
 .subs-menu li.active{
 	border-radius: 4px;
 	background: #272727;
+}
+/* Allow dropdown menus to extend beyond the controls row */
+.video-controls,
+.video-controls .options {
+    overflow: visible;
+}
+
+/* Keep the speed menu above neighbouring controls */
+.playback-content .speed-options {
+    z-index: 2;
+}
+video::cue {
+	font-size: 8vh;
 }

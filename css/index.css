@@ -18,14 +18,25 @@ body, html {
 
 /* Page header */
 #pageHeader {
-	font-size: 5vh;
+	position: relative;
+	font-size: 35px;
 	line-height: 50%;
 	font-weight: 500;
 	white-space: nowrap;
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-start;
+	align-items: center;
 }
 
 #header-icon {
 	line-height: 100px;
+	display: block;
+	left: 0px;
+	top: 0px;
+	width: 60px;
+	height: 79.86px;
+	max-width: none;
 }
 
 /* Main container */
@@ -41,7 +52,7 @@ body, html {
     display: flex;
     flex-direction: column;
     align-items: left;
-    overflow: hidden;
+    overflow: visible;
     min-width: 480px;
 }
 
@@ -49,7 +60,7 @@ body, html {
 #videoPlayerIframe {
     width: 100%;
     border: none;
-    overflow: hidden;
+    overflow: visible;
 }
 
 /* Load media */

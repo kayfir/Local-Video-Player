@@ -1,25 +1,43 @@
-// Version: 0.6
+// player.js -- Version: 0.6
+
 
 const container = document.querySelector(".container"),
 mainVideo = container.querySelector("video"),
 videoTimeline = container.querySelector(".video-timeline"),
 progressBar = container.querySelector(".progress-bar"),
-volumeBtn = container.querySelector(".volume span"),
+
+volumeBtn = container.querySelector(".volume"),
+volumeIcon = volumeBtn.querySelector(".ui-icon"),
 volumeSlider = container.querySelector(".left input"),
+
 currentVidTime = container.querySelector(".current-time"),
 videoDuration = container.querySelector(".video-duration"),
-replay = container.querySelector(".replay span"),
-skip = container.querySelector(".skip span"),
-playPauseBtn = container.querySelector(".play-pause span"),
-speedBtn = container.querySelector(".playback-speed span"),
+
+replayBtn = container.querySelector(".replay"),
+skipBtn = container.querySelector(".skip"),
+
+playPauseBtn = container.querySelector(".play-pause"),
+playPauseIcon = playPauseBtn.querySelector(".ui-icon"),
+
+speedBtn = container.querySelector(".playback-speed"),
 speedOptions = container.querySelector(".speed-options"),
-subtitlesBtn = container.querySelector(".subtitles span"),
+
+subtitlesBtn = container.querySelector(".subtitles"),
 subsMenu = container.querySelector(".subs-menu"),
 subsInput = document.getElementById("subsInput"),
 subtitleTrack = mainVideo.querySelector("track[kind='subtitles']"),
-fullscreenBtn = container.querySelector(".fullscreen span");
+
+fullscreenBtn = container.querySelector(".fullscreen"),
+fullscreenIcon = fullscreenBtn.querySelector(".ui-icon");
+
 let currentTrack = null;
 let timer;
+
+// Change an SVG icon by its filename
+function setIcon(element, iconName) {
+    element.src = `../resources/ui/player/${iconName}.svg`;
+}
+
 
 
 const hideControls = () => {
@@ -91,24 +109,27 @@ videoTimeline.addEventListener("mousemove", e => {
 	progressTime.innerText = formatTime(percent);
 });
 
+
 volumeBtn.addEventListener("click", () => {
-    if(volumeBtn.innerText !== "volume_up") {
-        mainVideo.volume = 0.5;
-        volumeBtn.innerText = "volume_up";
-    } else {
+    if (volumeIcon.getAttribute("src").includes("volume_up")) {
         mainVideo.volume = 0.0;
-        volumeBtn.innerText = "volume_off";
+        setIcon(volumeIcon, "volume_off");
+    } else {
+        mainVideo.volume = 0.5;
+        setIcon(volumeIcon, "volume_up");
     }
+
     volumeSlider.value = mainVideo.volume;
 });
 
 volumeSlider.addEventListener("input", e => {
-	mainVideo.volume = e.target.value;
-	if(e.target.value == 0) {
-		volumeBtn.innerText = "volume_off";
-	} else {
-		volumeBtn.innerText = "volume_up";
-	}
+    mainVideo.volume = e.target.value;
+
+    if (e.target.value == 0) {
+        setIcon(volumeIcon, "volume_off");
+    } else {
+        setIcon(volumeIcon, "volume_up");
+    }
 });
 
 speedBtn.addEventListener("click", () => {
@@ -123,9 +144,9 @@ speedOptions.querySelectorAll("li").forEach(option => {
 	});
 });
 document.addEventListener("click", e => {
-	if(e.target.tagName !== "SPAN" || e.target.className !== "material-symbols-sharp") {
-		speedOptions.classList.remove("show");
-	}
+    if (!speedBtn.contains(e.target) && !speedOptions.contains(e.target)) {
+        speedOptions.classList.remove("show");
+    }
 });
 
 // Show/hide subtitles menu
@@ -143,7 +164,7 @@ subsMenu.querySelectorAll("li").forEach(option => {
 
 // Hide the subtitles menu when clicking outside of it
 document.addEventListener("click", e => {
-    if (e.target.tagName !== "SPAN" || e.target.className !== "material-icons") {
+    if (!subtitlesBtn.contains(e.target) && !subsMenu.contains(e.target)) {
         subsMenu.classList.remove("show");
     }
 });
@@ -232,34 +253,32 @@ fullscreenBtn.addEventListener("click", () => {
 
 document.addEventListener("fullscreenchange", () => {
     if (document.fullscreenElement) {
-        fullscreenBtn.innerText = "fullscreen_exit";
+        setIcon(fullscreenIcon, "fullscreen_exit");
         mainVideo.classList.add("fullscreen");
     } else {
-        fullscreenBtn.innerText = "fullscreen";
+        setIcon(fullscreenIcon, "fullscreen");
         mainVideo.classList.remove("fullscreen");
     }
 });
 
-
-
-replay.addEventListener("click", () => {
-	mainVideo.currentTime -=5;
+replayBtn.addEventListener("click", () => {
+    mainVideo.currentTime -= 5;
 });
 
-skip.addEventListener("click", () => {
-	mainVideo.currentTime +=5;
+skipBtn.addEventListener("click", () => {
+    mainVideo.currentTime += 5;
 });
 
 playPauseBtn.addEventListener("click", () => {
-	mainVideo.paused ? mainVideo.play() : mainVideo.pause();
+    mainVideo.paused ? mainVideo.play() : mainVideo.pause();
 });
 
 mainVideo.addEventListener("play", () => {
-    playPauseBtn.innerText = "pause";
+    setIcon(playPauseIcon, "pause");
 });
 
 mainVideo.addEventListener("pause", () => {
-    playPauseBtn.innerText = "play_arrow";
+    setIcon(playPauseIcon, "play_arrow");
 });
 
 document.addEventListener("keydown", e => {
@@ -281,26 +300,29 @@ document.addEventListener("keydown", e => {
         mainVideo.volume = Math.max(0, mainVideo.volume - 0.05);
         volumeSlider.value = mainVideo.volume;
     }
-    // Toggle mute on 'm' key press
-    else if (e.key === "m") {
-        mainVideo.muted = !mainVideo.muted;
-        if (mainVideo.muted) {
-            volumeBtn.innerText = "volume_off";
-            volumeSlider.value = 0;
-        } else {
-            volumeBtn.innerText = "volume_up";
-            volumeSlider.value = mainVideo.volume;
-        }
+	// Toggle mute on 'm' key press
+	else if (e.key === "m") {
+		mainVideo.muted = !mainVideo.muted;
+
+		if (mainVideo.muted) {
+			setIcon(volumeIcon, "volume_off");
+			volumeSlider.value = 0;
+		} else {
+			setIcon(volumeIcon, "volume_up");
+			volumeSlider.value = mainVideo.volume;
+		}
+
 		container.classList.add("show-controls");
 		clearTimeout(timer);
 		hideControls();
-    }
-    // Enable fullscreen on f key press
-    else if (e.key === "f") {
-        container.classList.add("fullscreen");
-        fullscreenBtn.innerText = "fullscreen_exit";
+	}
+
+	// Enable fullscreen on 'f' key press
+	else if (e.key === "f") {
+		container.classList.add("fullscreen");
+		setIcon(fullscreenIcon, "fullscreen_exit");
 		container.requestFullscreen();
-    }
+	}
     // Toggle play/pause on spacebar key press
     else if (e.key === " ") {
         mainVideo.paused ? mainVideo.play() : mainVideo.pause();

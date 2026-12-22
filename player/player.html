@@ -1,6 +1,6 @@
 <!--
 player.html
-Version: 0.6
+Version: 0.7
 -->
 
 <!DOCTYPE html>
@@ -9,7 +9,7 @@ Version: 0.6
 	<head>
 		<meta charset="UTF-8">
 		<link rel="stylesheet" href="player.css">
-		<meta name="viewport" content="width=vw, initial-scale=1.0">
+		<meta name="viewport" content="width=600, initial-scale=0.0, maximum-scale=0.0, user-scalable=no">
 		<link rel="stylesheet" href="../css/styles.css" />
 		<title>Player</title>
 	</head>
@@ -25,7 +25,7 @@ Version: 0.6
 				<ul class="video-controls">
 					<li class="options left">
 						<button class="volume">
-							<span class="material-symbols-sharp">volume_up</span>
+							<img class="ui-icon" src="../resources/ui/player/volume_up.svg" alt="Volume">
 						</button>
 						<input type="range" min="0" max="1" step="any">
 						<div class="video-timer">
@@ -36,19 +36,19 @@ Version: 0.6
 					</li>
 					<li class="options center">
 						<button class="replay">
-							<span class="material-symbols-sharp">replay_5</span>
+							<img class="ui-icon" src="../resources/ui/player/replay_5.svg" alt="Replay 5 seconds">
 						</button>
 						<button class="play-pause">
-							<span class="material-symbols-sharp">play_arrow</span>
+							<img class="ui-icon" src="../resources/ui/player/play_arrow.svg" alt="Play">
 						</button>
 						<button class="skip">
-							<span class="material-symbols-sharp">forward_5</span>
+							<img class="ui-icon" src="../resources/ui/player/forward_5.svg" alt="Forward 5 seconds">
 						</button>
 					</li>
 					<li class="options right">
 						<div class="playback-content">
 							<button class="playback-speed">
-								<span class="material-symbols-sharp">slow_motion_video</span>
+								<img class="ui-icon" src="../resources/ui/player/slow_motion_video.svg" alt="Playback speed">
 							</button>
 							<ul class="speed-options">
 								<li data-speed="2">2x</li>
@@ -59,7 +59,7 @@ Version: 0.6
 							</ul>
 						</div>
 						<button class="subtitles">
-							<span class="material-icons">subtitles</span>
+							<img class="ui-icon" src="../resources/ui/player/subtitles.svg" alt="Subtitles">
 						</button>
 						<ul class="subs-menu">
 							<li class="load-subs">Add subtitle file</li>
@@ -67,12 +67,12 @@ Version: 0.6
 						</ul>
 						<input type="file" id="subsInput" accept=".vtt,.srt" style="display: none;">
 						<button class="fullscreen">
-							<span class="material-symbols-sharp">fullscreen</span>
+							<img class="ui-icon" src="../resources/ui/player/fullscreen.svg" alt="Fullscreen">
 						</button>	
 					</li>
 				</ul>
 			</div>
-			<video class="" poster="../resources/black_screen.jpg">
+			<video class="" poster="../resources/ui/black_screen.jpg">
 				<track kind="subtitles" label="" srclang="" src="" default="">
 			</video>
 		</div>
